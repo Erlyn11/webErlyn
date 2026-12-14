@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>Inventaris Lab TKJ - Erlynnaja Shofwah Qur'any</title>
+  <style>
+    /* =========================================================
+       1. DESAIN STYLESHEET (CSS NATIVE)
+       Tema: Fluttershy - Pink & Kuning Soft Pastel
+       ========================================================= */
+    :root {
+      --kuning-bg: #fff8d6;
+      --kuning: #fff1a8;
+      --kuning-tua: #f7d96b;
+      --pink: #f9c6dc;
+      --pink-tua: #ee8fb7;
+      --pink-gelap: #d9628f;
+      --teks: #7a3559;
+      --teks-lembut: #a85d84;
+      --teal: #6fcfc3;
+      --teal-gelap: #2f9c8f;
+      --lavender: #b9a0e6;
+      --kuning-soft: #f5d76e;
+      --kuning-soft-gelap: #b8901a;
+      --cream: #f3e3c3;
+      --cream-gelap: #a37a45;
+      --peach: #f8b88b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Quicksand', 'Trebuchet MS', 'Comic Sans MS', sans-serif;
+    }
+
+    body {
+      background-color: var(--kuning-bg);
+      background-image:
+        radial-gradient(circle at 10% 15%, rgba(249, 198, 220, 0.55) 0, transparent 40%),
+        radial-gradient(circle at 90% 85%, rgba(249, 198, 220, 0.45) 0, transparent 40%),
+        radial-gradient(circle, rgba(247, 217, 107, 0.35) 2px, transparent 3px);
+      background-size: auto, auto, 34px 34px;
+      color: var(--teks);
+      padding: 20px;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* KUPU-KUPU TERBANG (fitur unik) */
+    .kupu {
+      position: fixed;
+      top: -40px;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.85;
+      animation: terbang linear infinite;
+    }
+    .kupu svg { animation: kepak 0.5s ease-in-out infinite alternate; }
+
+    @keyframes terbang {
+      0%   { transform: translate(0, 0) rotate(-8deg); }
+      25%  { transform: translate(60px, 28vh) rotate(10deg); }
+      50%  { transform: translate(-40px, 58vh) rotate(-10deg); }
+      75%  { transform: translate(50px, 85vh) rotate(8deg); }
+      100% { transform: translate(0, 115vh) rotate(-6deg); }
+    }
+    @keyframes kepak {
+      from { transform: scaleX(1); }
+      to   { transform: scaleX(0.45); }
+    }
+
+    /* HEADER */
+    header {
+      background: linear-gradient(135deg, var(--kuning), var(--pink));
+      border: 2px solid var(--pink-tua);
+      padding: 25px;
+      border-radius: 22px;
+      margin-bottom: 25px;
+      box-shadow: 0 6px 18px rgba(238, 143, 183, 0.25);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .header-kiri {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .cutie-mark {
+      width: 64px;
+      height: 64px;
+      background: #ffffff;
+      border: 2px solid var(--pink-tua);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(238, 143, 183, 0.35);
+      flex-shrink: 0;
+      animation: melayang 3s ease-in-out infinite;
+    }
+
+    @keyframes melayang {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-5px); }
+    }
+
+    header h1, .card .angka, .modal h2 {
+      font-family: 'Fredoka', 'Quicksand', 'Trebuchet MS', sans-serif;
+    }
+
+    header h1 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 26px;
+      color: var(--pink-gelap);
+    }
+
+    header p {
+      color: var(--teks-lembut);
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    .identitas-kecil {
+      display: inline-block;
+      margin-top: 6px;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px dashed var(--pink-tua);
+      border-radius: 20px;
+      padding: 2px 12px;
+      font-size: 12px;
+      color: var(--teks);
+    }
+
+    /* DASHBOARD / CARD STATISTIK */
+    .dashboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border: 2px solid var(--pink);
+      padding: 20px;
+      border-radius: 18px;
+      box-shadow: 0 4px 12px rgba(249, 198, 220, 0.6);
+      transition: transform 0.2s ease;
+    }
+    .card:hover { transform: translateY(-4px); }
+
+    .card h3 {
+      font-size: 14px;
+      color: var(--teks-lembut);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+    }
+
+    .card .angka {
+      font-size: 32px;
+      font-weight: bold;
+      color: var(--pink-gelap);
+    }
+
+    .card-total { border-left: 8px solid var(--pink-tua); }
+    .card-baik { border-left: 8px solid var(--kuning-soft); background: linear-gradient(135deg, #ffffff, #fff8d0); }
+    .card-baik .angka { color: var(--kuning-soft-gelap); }
+    .card-rusak { border-left: 8px solid #f47a9a; }
+    .card-rusak .angka { color: #d6456f; }
+    .card-persen { border-left: 8px solid var(--cream); background: linear-gradient(135deg, #ffffff, #fbf1dc); }
+    .card-persen .angka { color: var(--cream-gelap); }
+
+    /* TOOLBAR (SEARCH, FILTER, TOMBOL TAMBAH) */
+    .toolbar {
+      background-color: #ffffff;
+      border: 2px solid var(--pink);
+      padding: 15px 20px;
+      border-radius: 18px;
+      margin-bottom: 20px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(249, 198, 220, 0.5);
+    }
+
+    .search-box, .filter-box {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px 14px;
+      background-color: #fffdf0;
+      border: 2px solid var(--pink);
+      border-radius: 12px;
+      color: var(--teks);
+      font-size: 14px;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--pink-tua);
+      box-shadow: 0 0 0 3px rgba(238, 143, 183, 0.25);
+    }
+
+    /* TOMBOL (BUTTONS) */
+    .btn {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { transform: translateY(-2px) rotate(-1deg); }
+
+    .btn-primary { background-color: var(--pink-tua); color: white; }
+    .btn-primary:hover { background-color: var(--pink-gelap); }
+    .btn-reset { background-color: var(--peach); color: #ffffff; }
+    .btn-reset:hover { background-color: #ee9a64; }
+    .btn-edit { background-color: var(--kuning-tua); color: #7a5a00; padding: 6px 12px; font-size: 12px; }
+    .btn-edit:hover { background-color: #efc84a; }
+    .btn-hapus { background-color: #f47a9a; color: white; padding: 6px 12px; font-size: 12px; }
+    .btn-hapus:hover { background-color: #d6456f; }
+
+    /* TABEL DATA */
+    .table-responsive {
+      overflow-x: auto;
+      background-color: #ffffff;
+      border: 2px solid var(--pink);
+      border-radius: 18px;
+      box-shadow: 0 4px 12px rgba(249, 198, 220, 0.6);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th {
+      background-color: var(--kuning);
+      color: var(--pink-gelap);
+      padding: 14px 16px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-bottom: 3px solid var(--pink-tua);
+    }
+
+    td {
+      padding: 12px 16px;
+      border-bottom: 1px solid #fde8f0;
+      font-size: 14px;
+      color: var(--teks);
+    }
+
+    tr:hover {
+      background-color: #fffbe3;
+    }
+
+    /* BADGE KONDISI */
+    .badge {
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-block;
+    }
+    .badge-baik { background-color: #fff3b8; color: var(--kuning-soft-gelap); border: 1px solid var(--kuning-soft); }
+    .badge-rusak { background-color: #ffe4ec; color: #d6456f; border: 1px solid #f47a9a; }
+
+    /* FOOTER */
+    footer {
+      margin-top: 30px;
+      background: linear-gradient(135deg, var(--kuning), var(--pink));
+      border: 2px solid var(--pink-tua);
+      padding: 18px;
+      border-radius: 18px;
+      text-align: center;
+      color: var(--teks-lembut);
+      font-size: 14px;
+      box-shadow: 0 2px 10px rgba(249, 198, 220, 0.6);
+    }
+
+    footer p {
+      margin: 3px 0;
+    }
+
+    footer strong {
+      color: var(--pink-gelap);
+    }
+
+    .kutipan {
+      margin-top: 8px;
+      font-style: italic;
+      font-size: 13px;
+      color: var(--teks-lembut);
+    }
+
+    /* MODAL FORM (POPUP) */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-color: rgba(122, 53, 89, 0.25);
+      backdrop-filter: blur(4px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal {
+      background-color: #fffdf0;
+      border: 2px solid var(--pink-tua);
+      width: 90%;
+      max-width: 480px;
+      padding: 25px;
+      border-radius: 22px;
+      box-shadow: 0 10px 25px rgba(238, 143, 183, 0.3);
+    }
+
+    .modal h2 {
+      color: var(--pink-gelap);
+      font-size: 18px;
+      margin-bottom: 15px;
+      border-bottom: 2px dashed var(--pink);
+      padding-bottom: 10px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      color: var(--teks-lembut);
+      margin-bottom: 6px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .pesan-kosong {
+      text-align: center;
+      padding: 30px;
+      color: var(--pink-tua);
+      font-style: italic;
+    }
+
+
+    /* MENU NAVIGASI */
+    nav.menu {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    .menu-btn {
+      background: #ffffff;
+      border: 2px solid var(--pink);
+      color: var(--teks-lembut);
+      padding: 10px 22px;
+      border-radius: 22px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .menu-btn:hover { transform: translateY(-2px); border-color: var(--pink-tua); }
+    .menu-btn.aktif {
+      background: linear-gradient(135deg, var(--kuning), var(--pink));
+      border-color: var(--pink-tua);
+      color: var(--pink-gelap);
+      box-shadow: 0 3px 10px rgba(238, 143, 183, 0.3);
+    }
+    .halaman { display: none; }
+    .halaman.aktif { display: block; animation: muncul 0.35s ease; }
+    @keyframes muncul { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+    /* GRAFIK */
+    .grid-grafik {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+    .panel {
+      background: #ffffff;
+      border: 2px solid var(--pink);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 4px 12px rgba(249, 198, 220, 0.6);
+    }
+    .panel h2 {
+      font-family: 'Fredoka', 'Quicksand', sans-serif;
+      font-size: 18px;
+      color: var(--pink-gelap);
+      margin-bottom: 4px;
+    }
+    .panel .sub { font-size: 13px; color: var(--teks-lembut); margin-bottom: 16px; }
+
+    .baris-bar { margin-bottom: 14px; }
+    .baris-bar .label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+    .bar-trek { background: #fff6dc; border-radius: 12px; height: 20px; overflow: hidden; display: flex; border: 1px solid #fde8f0; }
+    .bar-baik { background: var(--kuning-soft); height: 100%; transition: width 0.8s ease; }
+    .bar-rusak { background: #f47a9a; height: 100%; transition: width 0.8s ease; }
+
+    .legenda { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; margin-top: 10px; }
+    .legenda span::before {
+      content: ""; display: inline-block; width: 12px; height: 12px;
+      border-radius: 50%; margin-right: 6px; vertical-align: -1px;
+    }
+    .legenda .l-baik::before { background: var(--kuning-soft); }
+    .legenda .l-rusak::before { background: #f47a9a; }
+
+    .donat-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .donat {
+      width: 190px; height: 190px; border-radius: 50%;
+      background: conic-gradient(var(--kuning-soft) 0 100%);
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.6s ease;
+      box-shadow: 0 4px 12px rgba(249, 198, 220, 0.7);
+    }
+    .donat-isi {
+      width: 118px; height: 118px; border-radius: 50%; background: #fffdf0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .donat-isi b { font-family: 'Fredoka', sans-serif; font-size: 28px; color: var(--pink-gelap); }
+    .donat-isi small { font-size: 11px; color: var(--teks-lembut); }
+
+    @media print {
+      .kupu, nav.menu, .toolbar, header .btn, .no-print { display: none !important; }
+      body { background: #ffffff; }
+      .halaman { display: block !important; }
+      #halamanGrafik { display: none !important; }
+    }
+  
+    @media (prefers-reduced-motion: reduce) {
+      .kupu, .kupu svg, .cutie-mark { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- HEADER PROYEK -->
+    <header>
+      <div class="header-kiri">
+        <!-- Cutie mark: tiga kupu-kupu ala Fluttershy -->
+        <div class="cutie-mark" title="Tiga kupu-kupu">
+          <svg width="46" height="46" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+            <g transform="translate(15,4) scale(0.75)">
+              <ellipse cx="11" cy="10" rx="10" ry="9" fill="#f9a8cb"/><ellipse cx="29" cy="10" rx="10" ry="9" fill="#f9a8cb"/>
+              <ellipse cx="11" cy="23" rx="7" ry="7" fill="#fbc9de"/><ellipse cx="29" cy="23" rx="7" ry="7" fill="#fbc9de"/>
+              <rect x="18.5" y="6" width="3" height="22" rx="1.5" fill="#7a3559"/>
+            </g>
+            <g transform="translate(3,28) scale(0.6)">
+              <ellipse cx="11" cy="10" rx="10" ry="9" fill="#f7d96b"/><ellipse cx="29" cy="10" rx="10" ry="9" fill="#f7d96b"/>
+              <ellipse cx="11" cy="23" rx="7" ry="7" fill="#fff1a8"/><ellipse cx="29" cy="23" rx="7" ry="7" fill="#fff1a8"/>
+              <rect x="18.5" y="6" width="3" height="22" rx="1.5" fill="#7a3559"/>
+            </g>
+            <g transform="translate(33,28) scale(0.6)">
+              <ellipse cx="11" cy="10" rx="10" ry="9" fill="#9adfd5"/><ellipse cx="29" cy="10" rx="10" ry="9" fill="#9adfd5"/>
+              <ellipse cx="11" cy="23" rx="7" ry="7" fill="#c3f0ea"/><ellipse cx="29" cy="23" rx="7" ry="7" fill="#c3f0ea"/>
+              <rect x="18.5" y="6" width="3" height="22" rx="1.5" fill="#7a3559"/>
+            </g>
+          </svg>
+        </div>
+        <div>
+          <h1><svg class="ikon-komputer" width="34" height="34" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="5" width="40" height="28" rx="5" fill="#fff1a8" stroke="#d9628f" stroke-width="2.5"/>
+            <rect x="9" y="10" width="30" height="18" rx="2.5" fill="#fde2ee"/>
+            <circle cx="19" cy="19" r="2" fill="#7a3559"/><circle cx="29" cy="19" r="2" fill="#7a3559"/>
+            <path d="M20 23 Q24 26 28 23" stroke="#7a3559" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+            <rect x="21" y="33" width="6" height="6" fill="#f9c6dc" stroke="#d9628f" stroke-width="2"/>
+            <rect x="13" y="39" width="22" height="4" rx="2" fill="#ee8fb7"/>
+          </svg> Inventaris Lab TKJ</h1>
+          <p>Rekapitulasi Perangkat Jaringan dan Komputer</p>
+          <span class="identitas-kecil">Erlynnaja Shofwah Qur'any &bull; 12 TKJ 2 &bull; Absen 11</span>
+        </div>
+      </div>
+      <button class="btn btn-reset" onclick="resetDataAwal()">🔄 Muat Ulang Data Awal</button>
+    </header>
+
+    <!-- MENU NAVIGASI -->
+    <nav class="menu">
+      <button class="menu-btn aktif" id="menu-data" onclick="tampilkanHalaman('Data')">📋 Data Perangkat</button>
+      <button class="menu-btn" id="menu-grafik" onclick="tampilkanHalaman('Grafik')">📊 Grafik Statistik</button>
+    </nav>
+
+    <!-- 1. DASHBOARD STATISTIK -->
+    <div class="dashboard">
+      <div class="card card-total">
+        <h3>Jumlah Unit</h3>
+        <div class="angka" id="totalPerangkat">0</div>
+      </div>
+      <div class="card card-baik">
+        <h3>Unit Memadai</h3>
+        <div class="angka" id="totalBaik">0</div>
+      </div>
+      <div class="card card-rusak">
+        <h3>Unit Tidak Memadai</h3>
+        <div class="angka" id="totalRusak">0</div>
+      </div>
+      <div class="card card-persen">
+        <h3>Rasio Unit Layak</h3>
+        <div class="angka" id="persenBaik">0%</div>
+      </div>
+    </div>
+
+    <!-- HALAMAN 1: DATA PERANGKAT -->
+    <div class="halaman aktif" id="halamanData">
+
+    <!-- PENCARIAN, FILTER, DAN TOMBOL TAMBAH -->
+    <div class="toolbar">
+      <div class="search-box">
+        <input type="text" id="inputCari" placeholder="🔍 Cari alat di lab..." oninput="tampilkanData()">
+      </div>
+      <div class="filter-box">
+        <select id="filterKategori" onchange="tampilkanData()">
+          <option value="">Semua Jenis</option>
+          <option value="Komputer">Komputer</option>
+          <option value="Router">Router</option>
+          <option value="Switch">Switch</option>
+          <option value="Access Point">Access Point</option>
+        </select>
+      </div>
+      <div class="filter-box">
+        <select id="filterKondisi" onchange="tampilkanData()">
+          <option value="">Semua Status</option>
+          <option value="Baik">Unit Memadai</option>
+          <option value="Rusak">Unit Tidak Memadai</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" onclick="bukaModalTambah()">➕ Tambahkan Barang</button>
+      <button class="btn btn-reset" onclick="window.print()">🖨️ Cetak Laporan</button>
+    </div>
+
+    <!-- 2. TABEL DATA INVENTARIS -->
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Nama Perangkat</th>
+            <th>Jenis</th>
+            <th>Stok</th>
+            <th>Status</th>
+            <th>Tindakan</th>
+          </tr>
+        </thead>
+        <tbody id="tabelInventaris">
+          <!-- Data dari JavaScript akan dimasukkan ke sini -->
+        </tbody>
+      </table>
+    </div>
+
+    </div>
+
+    <!-- HALAMAN 2: GRAFIK STATISTIK -->
+    <div class="halaman" id="halamanGrafik">
+      <div class="grid-grafik">
+        <div class="panel">
+          <h2>Unit per Kategori</h2>
+          <p class="sub">Perbandingan jumlah unit memadai dan tidak memadai di tiap kategori.</p>
+          <div id="grafikBar"></div>
+          <div class="legenda">
+            <span class="l-baik">Unit Memadai</span>
+            <span class="l-rusak">Unit Tidak Memadai</span>
+          </div>
+        </div>
+        <div class="panel">
+          <h2>Rasio Unit Layak</h2>
+          <p class="sub">Proporsi seluruh unit berdasarkan kondisinya.</p>
+          <div class="donat-wrap">
+            <div class="donat" id="donat">
+              <div class="donat-isi"><b id="donatPersen">0%</b><small>layak</small></div>
+            </div>
+            <div class="legenda">
+              <span class="l-baik" id="ketBaik">Unit Memadai: 0</span>
+              <span class="l-rusak" id="ketRusak">Unit Tidak Memadai: 0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER IDENTITAS SISWA -->
+    <footer>
+      <p>Nama: <strong>Erlynnaja Shofwah Qur'any</strong></p>
+      <p>Kelas: <strong>12 TKJ 2</strong> | No. Absen: <strong>11</strong></p>
+    </footer>
+  </div>
+
+  <!-- MODAL FORM (TAMBAH / EDIT) -->
+  <div class="modal-overlay" id="modalForm">
+    <div class="modal">
+      <h2 id="judulModal">Tambah Perangkat Baru</h2>
+      <form id="formPerangkat" onsubmit="simpanData(event)">
+        <input type="hidden" id="idEdit">
+        
+        <div class="form-group">
+          <label>Nama Perangkat</label>
+          <input type="text" id="namaInput" placeholder="Contoh: PC Client Core i5" required>
+        </div>
+
+        <div class="form-group">
+          <label>Jenis</label>
+          <select id="kategoriInput" required>
+            <option value="Komputer">Komputer</option>
+            <option value="Router">Router</option>
+            <option value="Switch">Switch</option>
+            <option value="Access Point">Access Point</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Stok (buah)</label>
+          <input type="number" id="jumlahInput" min="1" value="1" required>
+        </div>
+
+        <div class="form-group">
+          <label>Status</label>
+          <select id="kondisiInput" required>
+            <option value="Baik">Unit Memadai</option>
+            <option value="Rusak">Unit Tidak Memadai</option>
+          </select>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-reset" onclick="tutupModal()">Kembali</button>
+          <button type="submit" class="btn btn-primary">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       2. LOGIKA JAVASCRIPT PEMULA (MEMENUHI SYARAT KURIKULUM)
+       ========================================================= -->
+  <script>
+    // 1. VARIABEL GLOBAL (Array & State)
+    var dataInventaris = [];
+
+    // Data JSON Awal (Simulasi mengambil dari file JSON)
+    var dataAwalJSON = [
+      { id: 1, nama: "PC Client Core i3", kategori: "Komputer", jumlah: 15, kondisi: "Baik" },
+      { id: 2, nama: "MikroTik RB951Ui-2HnD", kategori: "Router", jumlah: 8, kondisi: "Baik" },
+      { id: 3, nama: "Cisco Switch 24 Port", kategori: "Switch", jumlah: 2, kondisi: "Rusak" },
+      { id: 4, nama: "TP-Link TL-WA901ND", kategori: "Access Point", jumlah: 5, kondisi: "Baik" }
+    ];
+
+    // 2. INISIALISASI SAAT HALAMAN DIMUAT (Event onLoad / DOMContentLoaded)
+    document.addEventListener("DOMContentLoaded", function() {
+      muatData();
+      buatKupuKupu();
+    });
+
+    // 2b. KUPU-KUPU TERBANG (hiasan unik bertema Fluttershy)
+    var warnaKupu = [
+      ["#f9a8cb", "#fbc9de"],
+      ["#f7d96b", "#fff1a8"],
+      ["#9adfd5", "#c3f0ea"],
+      ["#d3c1f3", "#e8dcfa"]
+    ];
+
+    function buatKupuKupu() {
+      for (var i = 0; i < 7; i++) {
+        var w = warnaKupu[i % warnaKupu.length];
+        var ukuran = 22 + Math.floor(Math.random() * 18);
+        var div = document.createElement("div");
+        div.className = "kupu";
+        div.style.left = (5 + Math.random() * 90) + "%";
+        div.style.animationDuration = (16 + Math.random() * 14) + "s";
+        div.style.animationDelay = (-Math.random() * 20) + "s";
+        div.innerHTML =
+          '<svg width="' + ukuran + '" height="' + ukuran + '" viewBox="0 0 40 32" xmlns="http://www.w3.org/2000/svg">' +
+          '<ellipse cx="11" cy="10" rx="10" ry="9" fill="' + w[0] + '"/><ellipse cx="29" cy="10" rx="10" ry="9" fill="' + w[0] + '"/>' +
+          '<ellipse cx="11" cy="23" rx="7" ry="7" fill="' + w[1] + '"/><ellipse cx="29" cy="23" rx="7" ry="7" fill="' + w[1] + '"/>' +
+          '<rect x="18.5" y="6" width="3" height="22" rx="1.5" fill="#7a3559"/></svg>';
+        document.body.appendChild(div);
+      }
+    }
+
+
+    // 2c. PINDAH HALAMAN / MENU
+    function tampilkanHalaman(nama) {
+      var daftar = ["Data", "Grafik"];
+      for (var i = 0; i < daftar.length; i++) {
+        var aktif = daftar[i] === nama;
+        document.getElementById("halaman" + daftar[i]).classList.toggle("aktif", aktif);
+        document.getElementById("menu-" + daftar[i].toLowerCase()).classList.toggle("aktif", aktif);
+      }
+      if (nama === "Grafik") { gambarGrafik(); }
+    }
+
+    // 2d. GAMBAR GRAFIK (bar per kategori + donat rasio)
+    function gambarGrafik() {
+      var kategori = ["Komputer", "Router", "Switch", "Access Point"];
+      var data = [];
+      var terbesar = 1;
+
+      for (var k = 0; k < kategori.length; k++) {
+        var baik = 0, rusak = 0;
+        for (var i = 0; i < dataInventaris.length; i++) {
+          if (dataInventaris[i].kategori === kategori[k]) {
+            if (dataInventaris[i].kondisi === "Baik") { baik += Number(dataInventaris[i].jumlah); }
+            else { rusak += Number(dataInventaris[i].jumlah); }
+          }
+        }
+        data.push({ nama: kategori[k], baik: baik, rusak: rusak });
+        if (baik + rusak > terbesar) { terbesar = baik + rusak; }
+      }
+
+      var html = "";
+      for (var j = 0; j < data.length; j++) {
+        var d = data[j];
+        var lebarBaik = (d.baik / terbesar) * 100;
+        var lebarRusak = (d.rusak / terbesar) * 100;
+        html += '<div class="baris-bar">' +
+          '<div class="label"><span>' + d.nama + '</span><span>' + (d.baik + d.rusak) + ' unit</span></div>' +
+          '<div class="bar-trek">' +
+          '<div class="bar-baik" style="width:' + lebarBaik + '%"></div>' +
+          '<div class="bar-rusak" style="width:' + lebarRusak + '%"></div>' +
+          '</div></div>';
+      }
+      document.getElementById("grafikBar").innerHTML = html;
+
+      var totalBaik = 0, totalRusak = 0;
+      for (var n = 0; n < data.length; n++) { totalBaik += data[n].baik; totalRusak += data[n].rusak; }
+      var total = totalBaik + totalRusak;
+      var persen = total > 0 ? Math.round((totalBaik / total) * 100) : 0;
+
+      document.getElementById("donat").style.background =
+        "conic-gradient(#f5d76e 0 " + persen + "%, #f47a9a " + persen + "% 100%)";
+      document.getElementById("donatPersen").innerText = persen + "%";
+      document.getElementById("ketBaik").innerText = "Unit Memadai: " + totalBaik;
+      document.getElementById("ketRusak").innerText = "Unit Tidak Memadai: " + totalRusak;
+    }
+
+    // Mencegah teks input dianggap kode HTML (aman dari XSS)
+    function amankanTeks(teks) {
+      var el = document.createElement("div");
+      el.textContent = teks;
+      return el.innerHTML;
+    }
+
+
+    // 3. FUNGSI MUAT DATA (LocalStorage & Fetch Fallback)
+    function muatData() {
+      var dataLokal = localStorage.getItem("data_inventaris_tkj");
+
+      if (dataLokal) {
+        // Mengubah string JSON dari localStorage menjadi Array Objek
+        dataInventaris = JSON.parse(dataLokal);
+        tampilkanData();
+        hitungStatistik();
+      } else {
+        // Menggunakan Fetch API untuk mengambil data awal (simulasi)
+        fetchDataAwal();
+      }
+    }
+
+    function fetchDataAwal() {
+      // Menggunakan fetch dengan Data URL JSON
+      var jsonString = JSON.stringify(dataAwalJSON);
+      var blob = new Blob([jsonString], { type: 'application/json' });
+      var url = URL.createObjectURL(blob);
+
+      fetch(url)
+        .then(function(response) {
+          return response.json();
+        })
+        .then(function(data) {
+          dataInventaris = data;
+          simpanKeLocalStorage();
+          tampilkanData();
+          hitungStatistik();
+        })
+        .catch(function(error) {
+          console.log("Gagal mengambil data JSON:", error);
+        });
+    }
+
+    // 4. FUNGSI SIMPAN KE LOCALSTORAGE
+    function simpanKeLocalStorage() {
+      localStorage.setItem("data_inventaris_tkj", JSON.stringify(dataInventaris));
+    }
+
+    // 5. FUNGSI TAMPILKAN DATA KE TABEL (DOM Manipulation, Perulangan & Percabangan)
+    function tampilkanData() {
+      var tabel = document.getElementById("tabelInventaris");
+      var kataKunci = document.getElementById("inputCari").value.toLowerCase();
+      var filterKat = document.getElementById("filterKategori").value;
+      var filterKon = document.getElementById("filterKondisi").value;
+
+      tabel.innerHTML = ""; // Bersihkan tabel terlebih dahulu
+
+      var barisDibuat = 0;
+
+      // Perulangan FOR biasa (Mudah dipahami pemula)
+      for (var i = 0; i < dataInventaris.length; i++) {
+        var item = dataInventaris[i];
+
+        // Percabangan Filter (Check apakah sesuai pencarian dan dropdown)
+        var cocokNama = item.nama.toLowerCase().indexOf(kataKunci) !== -1;
+        var cocokKategori = (filterKat === "") || (item.kategori === filterKat);
+        var cocokKondisi = (filterKon === "") || (item.kondisi === filterKon);
+
+        if (cocokNama && cocokKategori && cocokKondisi) {
+          barisDibuat++;
+          
+          var badgeClass = item.kondisi === "Baik" ? "badge-baik" : "badge-rusak";
+          var teksStatus = item.kondisi === "Baik" ? "Unit Memadai" : "Unit Tidak Memadai";
+
+          var tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${barisDibuat}</td>
+            <td><strong>${amankanTeks(item.nama)}</strong></td>
+            <td>${item.kategori}</td>
+            <td>${item.jumlah} buah</td>
+            <td><span class="badge ${badgeClass}">${teksStatus}</span></td>
+            <td>
+              <button class="btn btn-edit" onclick="bukaModalEdit(${item.id})">✏️ Ubah</button>
+              <button class="btn btn-hapus" onclick="hapusData(${item.id})">🗑️ Buang</button>
+            </td>
+          `;
+          tabel.appendChild(tr);
+        }
+      }
+
+      if (barisDibuat === 0) {
+        tabel.innerHTML = `<tr><td colspan="6" class="pesan-kosong">Belum ada alat yang cocok, coba kata kunci lain ya 🦋</td></tr>`;
+      }
+    }
+
+    // 6. FUNGSI HITUNG STATISTIK (Math, Operator & Perulangan)
+    function hitungStatistik() {
+      var total = 0;
+      var totalBaik = 0;
+      var totalRusak = 0;
+
+      for (var i = 0; i < dataInventaris.length; i++) {
+        var item = dataInventaris[i];
+        total += Number(item.jumlah);
+
+        if (item.kondisi === "Baik") {
+          totalBaik += Number(item.jumlah);
+        } else if (item.kondisi === "Rusak") {
+          totalRusak += Number(item.jumlah);
+        }
+      }
+
+      // Penggunaan Objek Math (Math.round untuk pembulatan persentase)
+      var persentase = total > 0 ? Math.round((totalBaik / total) * 100) : 0;
+
+      // Update DOM
+      document.getElementById("totalPerangkat").innerText = total;
+      document.getElementById("totalBaik").innerText = totalBaik;
+      document.getElementById("totalRusak").innerText = totalRusak;
+      document.getElementById("persenBaik").innerText = persentase + "%";
+      gambarGrafik();
+    }
+
+    // 7. FUNGSI MODAL FORM (TAMBAH & EDIT)
+    function bukaModalTambah() {
+      document.getElementById("judulModal").innerText = "Tambah Perangkat Baru";
+      document.getElementById("idEdit").value = "";
+      document.getElementById("formPerangkat").reset();
+      document.getElementById("modalForm").classList.add("active");
+    }
+
+    function bukaModalEdit(id) {
+      document.getElementById("judulModal").innerText = "Ubah Data Alat";
+      
+      // Cari data berdasarkan ID
+      var item = null;
+      for (var i = 0; i < dataInventaris.length; i++) {
+        if (dataInventaris[i].id === id) {
+          item = dataInventaris[i];
+          break;
+        }
+      }
+
+      if (item) {
+        document.getElementById("idEdit").value = item.id;
+        document.getElementById("namaInput").value = item.nama;
+        document.getElementById("kategoriInput").value = item.kategori;
+        document.getElementById("jumlahInput").value = item.jumlah;
+        document.getElementById("kondisiInput").value = item.kondisi;
+        document.getElementById("modalForm").classList.add("active");
+      }
+    }
+
+    function tutupModal() {
+      document.getElementById("modalForm").classList.remove("active");
+    }
+
+    // 8. FUNGSI SIMPAN DATA (CREATE / UPDATE)
+    function simpanData(event) {
+      event.preventDefault(); // Mencegah reload halaman
+
+      var idEdit = document.getElementById("idEdit").value;
+      var nama = document.getElementById("namaInput").value;
+      var kategori = document.getElementById("kategoriInput").value;
+      var jumlah = parseInt(document.getElementById("jumlahInput").value);
+      var kondisi = document.getElementById("kondisiInput").value;
+
+      if (idEdit === "") {
+        // Aksi Tambah Data Baru (Create)
+        var idBaru = new Date().getTime(); // Generate ID unik menggunakan timestamp
+        var perangkatBaru = {
+          id: idBaru,
+          nama: nama,
+          kategori: kategori,
+          jumlah: jumlah,
+          kondisi: kondisi
+        };
+        dataInventaris.push(perangkatBaru);
+      } else {
+        // Aksi Edit Data (Update)
+        for (var i = 0; i < dataInventaris.length; i++) {
+          if (dataInventaris[i].id == idEdit) {
+            dataInventaris[i].nama = nama;
+            dataInventaris[i].kategori = kategori;
+            dataInventaris[i].jumlah = jumlah;
+            dataInventaris[i].kondisi = kondisi;
+            break;
+          }
+        }
+      }
+
+      simpanKeLocalStorage();
+      tampilkanData();
+      hitungStatistik();
+      tutupModal();
+    }
+
+    // 9. FUNGSI HAPUS DATA (DELETE)
+    function hapusData(id) {
+      if (confirm("Yakin mau membuang catatan alat ini?")) {
+        var dataBaru = [];
+        for (var i = 0; i < dataInventaris.length; i++) {
+          if (dataInventaris[i].id !== id) {
+            dataBaru.push(dataInventaris[i]);
+          }
+        }
+        dataInventaris = dataBaru;
+
+        simpanKeLocalStorage();
+        tampilkanData();
+        hitungStatistik();
+      }
+    }
+
+    // 10. FUNGSI RESET DATA KE AWAL
+    function resetDataAwal() {
+      if (confirm("Muat ulang data awal? Semua perubahan yang kamu buat akan hilang.")) {
+        localStorage.removeItem("data_inventaris_tkj");
+        fetchDataAwal();
+      }
+    }
+  </script>
+</body>
+</html>
